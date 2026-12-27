@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Искра · Iskra Browser — конструктор новой вкладки</title>
+<meta name="description" content="Перетаскивайте карточки и меняйте фон новой вкладки. Try the interactive new tab layout demo for Iskra Browser on Windows.">
+<meta property="og:image" content="https://Duotwtcher2.github.io/iskra-browser/images/showcase.png">
+<link rel="icon" href="images/icon.png">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:0 5vw 48px;background:#faf7f0;color:#322623;font:16px/1.5 system-ui}nav,.bar,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav{padding:24px 0;border-bottom:1px solid #ded9ce}nav strong{font: bold 26px Georgia;margin-right:auto}nav img{width:36px}a{color:inherit;text-underline-offset:4px}button,.cta{cursor:pointer;background:transparent;border:1px solid #c9c1b6;border-radius:22px;font:inherit;color:inherit;padding:8px 16px;text-decoration:none}button:hover,.cta:hover{box-shadow:0 1px 5px #34241635}.cta{background:#a54126;color:white;border:0}h1{font:normal clamp(38px,5vw,70px)/1.04 Georgia;letter-spacing:-.04em;margin:38px 0 16px}p{color:#65574f}main>p{font-size:18px;margin:0 0 24px}.bar{margin:18px 0;gap:10px}.bar button[aria-pressed=true]{background:#352925;color:white}#reset{margin-left:auto}
+#desk{height:clamp(345px,40vw,460px);position:relative;overflow:hidden;border-radius:24px;background:radial-gradient(circle at 75% 47%,#ffe4a0 0 4%,transparent 4.3%),linear-gradient(#41284e,#d58268 58%,#ead4ad);box-shadow:0 15px 40px #503b3018}
+#desk:before,#desk:after{content:'';position:absolute;inset:30% -5% 0;background:linear-gradient(#362940af,#b2b9c9);clip-path:polygon(0 60%,16% 12%,33% 57%,48% 23%,63% 55%,80% 34%,100% 72%,100% 100%,0 100%)}
+#desk:after{inset:52% -10% 0;transform:scaleX(-1);background:linear-gradient(#332e4cb0,#cccacb)}
+#desk.north{background:radial-gradient(ellipse at 68% 4%,#74c6a9,transparent 58%),linear-gradient(130deg,#112e44,#297580)}
+#desk.ink{background:radial-gradient(ellipse at 28% 80%,#9167a8,transparent 67%),#171935}
+.card{position:absolute;background:#fffdf6ed;color:#372931;border:1px solid #ffffff85;border-radius:18px;box-shadow:0 8px 35px #12092923;width:41%;max-width:325px;touch-action:none;cursor:grab;user-select:none;z-index:1;text-align:left;padding:clamp(10px,2vw,24px);font-size:clamp(13px,1.8vw,18px)}
+.card:active{cursor:grabbing}.card b{display:block;font:normal clamp(19px,3.8vw,44px) Georgia;margin-top:8px}.card:before{content:'⠿';float:right;color:#9b827a}
+section{padding-top:32px}h2{font:normal 34px Georgia;margin:12px 0}section img{width:100%;border-radius:16px;margin:12px 0;border:1px solid #ded9ce}footer{margin-top:24px}footer p{flex:1;min-width:220px}
+@media(max-width:600px){nav{gap:8px}nav strong{font-size:22px}.bar{gap:5px}button,.cta{font-size:14px;padding:8px 10px}.card{width:45%}#reset{margin-left:0}}
+</style>
+<nav><img src="images/icon.png" alt=""><strong data-en="Iskra">Искра</strong><a id="lang" href="?lang=en">English</a><a class="cta" href="https://github.com/Duotwtcher2/iskra-browser">GitHub ↗</a></nav>
+<main><h1 data-en="Make your new tab yours.">Собери свою вкладку</h1>
+<p data-en="Drag the cards and pick a sky. Try the layout editor without installing Iskra.">Перетащи карточки и выбери фон. Это мини-демо конструктора «Искры».</p>
+<div id="desk">
+<button class="card"><span data-en="Focus">Фокус</span><b>25:00</b></button>
+<button class="card"><span data-en="Local time">Время</span><b id="time"></b></button>
+<button class="card"><span data-en="Tasks">Задачи</span><b data-en="□ Read">□ Читать</b></button>
+<button class="card"><span data-en="Calendar">Календарь</span><b id="date"></b></button>
+</div>
+<div class="bar"><button data-bg="" aria-pressed="true" data-en="Sunset">Закат</button><button data-bg="north" aria-pressed="false" data-en="Aurora">Сияние</button><button data-bg="ink" aria-pressed="false" data-en="Night">Ночь</button><button id="reset" data-en="Reset">Сбросить</button></div>
+<section><h2 data-en="Inside Iskra for Windows">Как выглядит «Искра» для Windows</h2>
+<p data-en="Screenshots from the experimental desktop browser, version 2.4.0. Russian UI, nine widgets, video wallpapers and tabs on any edge.">Снимки экспериментальной версии 2.4.0. Девять виджетов, видеообои и вкладки с любой стороны окна.</p>
+<img src="images/showcase.png" alt="Iskra · Стартовая страница"><img src="images/editor.png" alt="Iskra · Конструктор" loading="lazy"></section></main>
+<footer><p data-en="Which three widgets would you keep?">Какие три виджета ты бы оставил?</p><a class="cta" href="https://github.com/Duotwtcher2/iskra-browser/issues/new" data-en="Share an idea ↗">Предложить идею ↗</a></footer>
+<script>
+const en=new URLSearchParams(location.search).get('lang')==='en',desk=document.querySelector('#desk'),cards=[...document.querySelectorAll('.card')],themes=[...document.querySelectorAll('[data-bg]')]
+if(en){document.documentElement.lang='en';document.title='Iskra Browser · New tab playground';document.querySelectorAll('[data-en]').forEach(x=>x.textContent=x.dataset.en);const link=document.querySelector('#lang');link.textContent='Русский';link.href='?lang=ru'}
+function tick(){const d=new Date();document.querySelector('#time').textContent=d.toTimeString().slice(0,5);document.querySelector('#date').textContent=d.toLocaleDateString(en?'en-US':'ru-RU',{month:'short',day:'numeric'})}
+tick();setInterval(tick,10000)
+function place(c,x,y){c.style.left=Math.max(0,Math.min(x,desk.clientWidth-c.offsetWidth))+'px';c.style.top=Math.max(0,Math.min(y,desk.clientHeight-c.offsetHeight))+'px'}
+function theme(t){desk.className=t.dataset.bg;themes.forEach(b=>b.setAttribute('aria-pressed',String(b===t)))}
+themes.forEach(t=>t.onclick=()=>theme(t))
+function reset(){theme(themes[0]);cards.forEach((c,i)=>place(c,desk.clientWidth*(i%2 ? .745 : .255)-c.offsetWidth/2,desk.clientHeight*(i<2 ? .27 : .73)-c.offsetHeight/2))}
+document.querySelector('#reset').onclick=reset;reset()
+let z=2
+for(const c of cards){
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);c.style.zIndex=++z;const x=e.clientX-c.offsetLeft,y=e.clientY-c.offsetTop;c.onpointermove=m=>place(c,m.clientX-x,m.clientY-y)}
+ c.onlostpointercapture=()=>c.onpointermove=null
+ c.onkeydown=e=>{const v={ArrowRight:[10,0],ArrowLeft:[-10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(v){e.preventDefault();c.style.zIndex=++z;place(c,c.offsetLeft+v[0],c.offsetTop+v[1])}}
+}
+window.onresize=reset
+</script></html>
+
