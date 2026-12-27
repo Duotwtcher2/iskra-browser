@@ -6,6 +6,7 @@
   const t = (ru,eng) => en ? eng : ru;
   const locale = t('ru-RU','en-US');
   const publicURL = 'https://duotwtcher2.github.io/iskra-browser/';
+  const shareURL = () => publicURL + (en ? 'en/' : '') + layout();
   const offline = location.protocol === 'file:';
   if (offline) {
     $('#language').href = en ? '../index.html' : './en/index.html';
@@ -142,7 +143,7 @@
     e.currentTarget.hash = preview || location.protocol === 'file:' ? layout() : '';
   };
   $('#share').onclick = async () => {
-    const link = publicURL + (en ? 'en/' : '') + layout();
+    const link = shareURL();
     try {
       await navigator.clipboard.writeText(link);
       notice(t('Ссылка на макет скопирована','Layout link copied'));
@@ -313,5 +314,6 @@
   document.addEventListener('visibilitychange',tick);
   loadTasks();
   syncTimer();
+  window.iskraStart = Object.freeze({shareURL, notice});
   setInterval(tick,500);
 })();

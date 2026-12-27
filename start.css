@@ -80,6 +80,18 @@ p{color:var(--sub)}
 .challenge h2{font-size:32px}
 .challenge p{max-width:600px;margin-top:10px}
 .challenge a{border-color:#b9ab9d}
+.post-actions{display:grid;gap:12px;flex-shrink:0}
+.post-actions a{display:flex;align-items:center;justify-content:center;gap:6px;color:#60433c;font-size:15px}
+#post-dialog{width:min(94vw,470px);padding:16px 21px 22px;max-height:92dvh;border:0;border-radius:20px;box-shadow:0 12px 48px #29120f3a;background:var(--milk);color:var(--ink)}
+#post-dialog::backdrop{background:#211b2ec9}
+#post-dialog form{display:flex;align-items:center;justify-content:space-between}
+#post-dialog h2{font-size:29px}
+#post-dialog .bare{font-size:25px}
+#post-preview{display:block;width:100%;height:auto;max-height:54vh;object-fit:contain;margin:12px auto}
+#post-dialog p{font-size:14px;margin-bottom:12px}
+#post-dialog .actions{justify-content:center;flex-wrap:wrap}
+#post-dialog .actions>*{font-size:14px;padding:10px 12px}
+#postcard:disabled{opacity:.64;cursor:progress}
 #browser{margin-top:40px;padding-top:32px}
 .eyebrow{font-weight:600;font-size:13px;color:var(--rust);letter-spacing:.11em;margin:0 0 12px}
 #browser>p,.download p{max-width:740px;font-size:18px;margin:16px 0 26px}

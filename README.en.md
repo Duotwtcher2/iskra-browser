@@ -14,6 +14,8 @@
 2. Add a task and start a 5, 15, 25 or 50 minute focus session.
 3. Choose **Copy layout link** and [show your setup](https://github.com/Duotwtcher2/iskra-browser/discussions/1). Only card positions, language and theme are in the URL.
 
+**Want your layout on your phone?** On the website, select **Make a postcard** and scan the QR code. The picture uses sample values in place of personal tasks.
+
 Tasks, timer state and your own layout stay in this browser profile if local storage is available. To work offline, extract **Iskra-Start-2.0.zip** and open **en/index.html**. [Offline guide](START.txt)
 
 ## Inside the Windows browser
@@ -33,6 +35,8 @@ Tasks, timer state and your own layout stay in this browser profile if local sto
 [Desktop layout editor](images/editor.png) · [Study dashboard](images/dashboard.png)
 
 **Availability** — this repository contains the web playground, offline web build and screenshots of the desktop browser. The desktop source and installer are not available here yet.
+
+The website generates QR codes on your device with [qrcode-generator 2.0.4](vendor/LICENSE.qrcode.txt).
 
 ## Which widget should come next?
 
