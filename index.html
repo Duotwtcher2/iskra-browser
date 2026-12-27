@@ -3,6 +3,12 @@
 <title>Искра · Iskra Browser — конструктор новой вкладки</title>
 <meta name="description" content="Перетаскивайте карточки и меняйте фон новой вкладки. Try the interactive new tab layout demo for Iskra Browser on Windows.">
 <meta property="og:image" content="https://Duotwtcher2.github.io/iskra-browser/images/showcase.png">
+<meta property="og:title" content="Искра · Собери свою вкладку">
+<meta property="og:description" content="Выбери фон, расставь карточки и поделись своей версией стартовой страницы. Демо браузера для Windows.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf7f0">
+<link rel="canonical" href="https://duotwtcher2.github.io/iskra-browser/">
 <link rel="icon" href="images/icon.png">
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:0 5vw 48px;background:#faf7f0;color:#322623;font:16px/1.5 system-ui}nav,.bar,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav{padding:24px 0;border-bottom:1px solid #ded9ce}nav strong{font: bold 26px Georgia;margin-right:auto}nav img{width:36px}a{color:inherit;text-underline-offset:4px}button,.cta{cursor:pointer;background:transparent;border:1px solid #c9c1b6;border-radius:22px;font:inherit;color:inherit;padding:8px 16px;text-decoration:none}button:hover,.cta:hover{box-shadow:0 1px 5px #34241635}.cta{background:#a54126;color:white;border:0}h1{font:normal clamp(38px,5vw,70px)/1.04 Georgia;letter-spacing:-.04em;margin:38px 0 16px}p{color:#65574f}main>p{font-size:18px;margin:0 0 24px}.bar{margin:18px 0;gap:10px}.bar button[aria-pressed=true]{background:#352925;color:white}#reset{margin-left:auto}
@@ -15,17 +21,35 @@
 .card:active{cursor:grabbing}.card b{display:block;font:normal clamp(19px,3.8vw,44px) Georgia;margin-top:8px}.card:before{content:'⠿';float:right;color:#9b827a}
 section{padding-top:32px}h2{font:normal 34px Georgia;margin:12px 0}section img{width:100%;border-radius:16px;margin:12px 0;border:1px solid #ded9ce}footer{margin-top:24px}footer p{flex:1;min-width:220px}
 @media(max-width:600px){nav{gap:8px}nav strong{font-size:22px}.bar{gap:5px}button,.cta{font-size:14px;padding:8px 10px}.card{width:45%}#reset{margin-left:0}}
+body{padding-inline:min(5vw,56px)}
+button:focus-visible,a:focus-visible{outline:3px solid #3475de;outline-offset:3px}
+.card:focus-visible{outline-offset:-4px}
+#tips{font-size:14px;margin:0 0 15px}
+#share{background:#a54126;color:white;border:1px solid #a54126}
+#result{width:100%;padding:10px;font-size:16px;border:1px solid #c9c1b6;border-radius:8px}
+.actions{display:flex;gap:8px;margin-left:auto}
+@media(max-width:600px){.actions{width:100%;margin-top:5px;justify-content:space-between}.bar>button{flex:auto}}
 </style>
 <nav><img src="images/icon.png" alt=""><strong data-en="Iskra">Искра</strong><a id="lang" href="?lang=en">English</a><a class="cta" href="https://github.com/Duotwtcher2/iskra-browser">GitHub ↗</a></nav>
 <main><h1 data-en="Make your new tab yours.">Собери свою вкладку</h1>
-<p data-en="Drag the cards and pick a sky. Try the layout editor without installing Iskra.">Перетащи карточки и выбери фон. Это мини-демо конструктора «Искры».</p>
+<p data-en="Pick a sky and share your layout. Try Iskra Browser without installing anything.">Выбери фон и поделись макетом. Попробуй конструктор браузера «Искра» без установки.</p>
+<p id="tips" data-en="Drag a card or select it with Tab and move it with the arrow keys.">Перетащи карточку или выбери её клавишей Tab и двигай стрелками.</p>
 <div id="desk">
 <button class="card"><span data-en="Focus">Фокус</span><b>25:00</b></button>
 <button class="card"><span data-en="Local time">Время</span><b id="time"></b></button>
 <button class="card"><span data-en="Tasks">Задачи</span><b data-en="□ Read">□ Читать</b></button>
 <button class="card"><span data-en="Calendar">Календарь</span><b id="date"></b></button>
 </div>
-<div class="bar"><button data-bg="" aria-pressed="true" data-en="Sunset">Закат</button><button data-bg="north" aria-pressed="false" data-en="Aurora">Сияние</button><button data-bg="ink" aria-pressed="false" data-en="Night">Ночь</button><button id="reset" data-en="Reset">Сбросить</button></div>
+<div class="bar">
+<button data-bg="" aria-pressed="true" data-en="Sunset">Закат</button>
+<button data-bg="north" aria-pressed="false" data-en="Aurora">Сияние</button>
+<button data-bg="ink" aria-pressed="false" data-en="Night">Ночь</button>
+<div class="actions">
+<button id="reset" data-en="Reset">Сбросить</button>
+<button id="share" aria-live="polite" data-en="Copy layout link">Скопировать ссылку</button>
+</div>
+<input id="result" type="url" aria-label="URL" hidden readonly>
+</div>
 <section><h2 data-en="Inside Iskra for Windows">Как выглядит «Искра» для Windows</h2>
 <p data-en="Screenshots from the experimental desktop browser, version 2.4.0. Russian UI, nine widgets, video wallpapers and tabs on any edge.">Снимки экспериментальной версии 2.4.0. Девять виджетов, видеообои и вкладки с любой стороны окна.</p>
 <img src="images/showcase.png" alt="Iskra · Стартовая страница"><img src="images/editor.png" alt="Iskra · Конструктор" loading="lazy"></section></main>
@@ -35,17 +59,63 @@ const en=new URLSearchParams(location.search).get('lang')==='en',desk=document.q
 if(en){document.documentElement.lang='en';document.title='Iskra Browser · New tab playground';document.querySelectorAll('[data-en]').forEach(x=>x.textContent=x.dataset.en);const link=document.querySelector('#lang');link.textContent='Русский';link.href='?lang=ru'}
 function tick(){const d=new Date();document.querySelector('#time').textContent=d.toTimeString().slice(0,5);document.querySelector('#date').textContent=d.toLocaleDateString(en?'en-US':'ru-RU',{month:'short',day:'numeric'})}
 tick();setInterval(tick,10000)
-function place(c,x,y){c.style.left=Math.max(0,Math.min(x,desk.clientWidth-c.offsetWidth))+'px';c.style.top=Math.max(0,Math.min(y,desk.clientHeight-c.offsetHeight))+'px'}
+const positions=new Map()
+const result=document.querySelector('#result')
+function render(c){
+ const [x,y]=positions.get(c)
+ c.style.left=Math.round(x*(desk.clientWidth-c.offsetWidth))+'px'
+ c.style.top=Math.round(y*(desk.clientHeight-c.offsetHeight))+'px'
+}
+function place(c,x,y){
+ const clamp=n=>Math.min(1,Math.max(0,n))
+ positions.set(c,[clamp(x/Math.max(1,desk.clientWidth-c.offsetWidth)),clamp(y/Math.max(1,desk.clientHeight-c.offsetHeight))])
+ render(c)
+ result.hidden=true
+}
 function theme(t){desk.className=t.dataset.bg;themes.forEach(b=>b.setAttribute('aria-pressed',String(b===t)))}
-themes.forEach(t=>t.onclick=()=>theme(t))
+themes.forEach(t=>t.onclick=()=>{theme(t);result.hidden=true})
 function reset(){theme(themes[0]);cards.forEach((c,i)=>place(c,desk.clientWidth*(i%2 ? .745 : .255)-c.offsetWidth/2,desk.clientHeight*(i<2 ? .27 : .73)-c.offsetHeight/2))}
-document.querySelector('#reset').onclick=reset;reset()
+document.querySelector('#reset').onclick=()=>{reset();history.replaceState(null,'',location.pathname+location.search)}
 let z=2
 for(const c of cards){
+ c.setAttribute('aria-describedby','tips')
  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);c.style.zIndex=++z;const x=e.clientX-c.offsetLeft,y=e.clientY-c.offsetTop;c.onpointermove=m=>place(c,m.clientX-x,m.clientY-y)}
  c.onlostpointercapture=()=>c.onpointermove=null
  c.onkeydown=e=>{const v={ArrowRight:[10,0],ArrowLeft:[-10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(v){e.preventDefault();c.style.zIndex=++z;place(c,c.offsetLeft+v[0],c.offsetTop+v[1])}}
 }
-window.onresize=reset
+function layoutHash(){
+ const themeId=themes.findIndex(t=>t.dataset.bg===desk.className)
+ const coords=cards.flatMap(c=>positions.get(c).map(n=>Math.round(n*1000)))
+ return '#v1-'+[themeId,...coords].join('-')
+}
+function loadLayout(){
+ if(!/^#v1-[0-2](-\d{1,4}){8}$/.test(location.hash))return reset()
+ const [id,...coords]=location.hash.slice(4).split('-').map(Number)
+ if(coords.some(n=>n>1000))return reset()
+ theme(themes[id])
+ cards.forEach((c,i)=>{
+  positions.set(c,[coords[i*2]/1000,coords[i*2+1]/1000])
+  render(c)
+ })
+}
+loadLayout()
+window.addEventListener('hashchange',loadLayout)
+new ResizeObserver(()=>cards.forEach(render)).observe(desk)
+document.querySelector('#lang').onclick=e=>{e.currentTarget.hash=layoutHash()}
+const share=document.querySelector('#share'),label=share.textContent
+let restoreLabel
+share.onclick=async()=>{
+ const link='https://duotwtcher2.github.io/iskra-browser/'+(en?'?lang=en':'')+layoutHash()
+ try{
+  await navigator.clipboard.writeText(link)
+  share.textContent=en?'Link copied':'Ссылка скопирована'
+  clearTimeout(restoreLabel)
+  restoreLabel=setTimeout(()=>share.textContent=label,2200)
+ }catch{
+  result.value=link
+  result.hidden=false
+  result.select()
+ }
+}
 </script></html>
 

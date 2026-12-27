@@ -4,9 +4,11 @@
 
 [Try the layout demo](https://Duotwtcher2.github.io/iskra-browser/?lang=en) · [Share an idea](https://github.com/Duotwtcher2/iskra-browser/issues/new) · [Русский](README.md)
 
-![Iskra start page with a sunset backdrop and vertical tabs](images/showcase.png)
+Drag four cards, choose one of three skies and share a link to your layout. The demo also works on mobile.
 
-## Build a study layout
+[![Iskra start page with a sunset backdrop and vertical tabs](images/showcase.png)](https://Duotwtcher2.github.io/iskra-browser/?lang=en)
+
+## Build a study layout in the Windows app
 
 Open **Настроить** (Customize), choose a layout and drag cards into place. Add **Фокус** (Focus) and **Задачи** (Tasks). Resize the cards, pick colors and save.
 
