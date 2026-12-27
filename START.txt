@@ -1,0 +1,27 @@
+ИСКРА   /   Веб-конструктор 2.0
+
+1. Распакуй всю папку из ZIP. Открой index.html в браузере.
+2. Потяни карточку за заголовок. С клавиатуры выбери заголовок клавишей Tab и двигай стрелками.
+3. Введи задачу и нажми Enter. Выбери длительность таймера и нажми «Старт».
+4. Выбери фон. «Скопировать ссылку» создаёт адрес веб-версии с твоей раскладкой.
+   Ссылка не содержит текста задач или показаний таймера.
+5. Если браузер разрешает локальное хранение, он запомнит данные в этом профиле.
+   Чтобы убрать задачу, нажми ×. Не используй список для паролей или секретов.
+
+Веб-версия работает без установки. В этом архиве нет установщика для Windows.
+Сайт — https://duotwtcher2.github.io/iskra-browser/
+Проект — https://github.com/Duotwtcher2/iskra-browser
+
+ISKRA   /   Web playground 2.0
+
+1. Extract the whole ZIP. Open en/index.html in your browser.
+2. Drag a card by its title. For keyboard control, press Tab and move with arrow keys.
+3. Type a task and press Enter. Choose a focus duration and press Start.
+4. Choose a background. Copy layout link creates an online link to your design.
+   The link excludes tasks and timer values.
+5. Data stays in the current browser profile if local storage is available.
+   Use × to remove a task. Don't store passwords or secrets in this list.
+
+This ZIP contains the web playground and screenshots. No Windows installer is included.
+Website — https://duotwtcher2.github.io/iskra-browser/en/
+Project — https://github.com/Duotwtcher2/iskra-browser
