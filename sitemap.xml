@@ -10,4 +10,14 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://duotwtcher2.github.io/iskra-browser/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://duotwtcher2.github.io/iskra-browser/en/"/>
   </url>
+  <url>
+    <loc>https://duotwtcher2.github.io/iskra-browser/watch/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://duotwtcher2.github.io/iskra-browser/watch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://duotwtcher2.github.io/iskra-browser/en/watch/"/>
+  </url>
+  <url>
+    <loc>https://duotwtcher2.github.io/iskra-browser/en/watch/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://duotwtcher2.github.io/iskra-browser/watch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://duotwtcher2.github.io/iskra-browser/en/watch/"/>
+  </url>
 </urlset>
