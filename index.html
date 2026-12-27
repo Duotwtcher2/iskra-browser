@@ -1,121 +1,118 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Искра · Iskra Browser — конструктор новой вкладки</title>
-<meta name="description" content="Перетаскивайте карточки и меняйте фон новой вкладки. Try the interactive new tab layout demo for Iskra Browser on Windows.">
-<meta property="og:image" content="https://Duotwtcher2.github.io/iskra-browser/images/showcase.png">
-<meta property="og:title" content="Искра · Собери свою вкладку">
-<meta property="og:description" content="Выбери фон, расставь карточки и поделись своей версией стартовой страницы. Демо браузера для Windows.">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#faf7f0">
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Искра — браузер для Windows и конструктор новой вкладки</title>
+<meta name="description" content="Попробуй конструктор «Искры» без установки. Расставь задачи, таймер фокуса и календарь, выбери пейзаж и поделись своей стартовой страницей.">
+<meta name="theme-color" content="#faf8f3">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://duotwtcher2.github.io/iskra-browser/">
-<link rel="icon" href="images/icon.png">
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:0 5vw 48px;background:#faf7f0;color:#322623;font:16px/1.5 system-ui}nav,.bar,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav{padding:24px 0;border-bottom:1px solid #ded9ce}nav strong{font: bold 26px Georgia;margin-right:auto}nav img{width:36px}a{color:inherit;text-underline-offset:4px}button,.cta{cursor:pointer;background:transparent;border:1px solid #c9c1b6;border-radius:22px;font:inherit;color:inherit;padding:8px 16px;text-decoration:none}button:hover,.cta:hover{box-shadow:0 1px 5px #34241635}.cta{background:#a54126;color:white;border:0}h1{font:normal clamp(38px,5vw,70px)/1.04 Georgia;letter-spacing:-.04em;margin:38px 0 16px}p{color:#65574f}main>p{font-size:18px;margin:0 0 24px}.bar{margin:18px 0;gap:10px}.bar button[aria-pressed=true]{background:#352925;color:white}#reset{margin-left:auto}
-#desk{height:clamp(345px,40vw,460px);position:relative;overflow:hidden;border-radius:24px;background:radial-gradient(circle at 75% 47%,#ffe4a0 0 4%,transparent 4.3%),linear-gradient(#41284e,#d58268 58%,#ead4ad);box-shadow:0 15px 40px #503b3018}
-#desk:before,#desk:after{content:'';position:absolute;inset:30% -5% 0;background:linear-gradient(#362940af,#b2b9c9);clip-path:polygon(0 60%,16% 12%,33% 57%,48% 23%,63% 55%,80% 34%,100% 72%,100% 100%,0 100%)}
-#desk:after{inset:52% -10% 0;transform:scaleX(-1);background:linear-gradient(#332e4cb0,#cccacb)}
-#desk.north{background:radial-gradient(ellipse at 68% 4%,#74c6a9,transparent 58%),linear-gradient(130deg,#112e44,#297580)}
-#desk.ink{background:radial-gradient(ellipse at 28% 80%,#9167a8,transparent 67%),#171935}
-.card{position:absolute;background:#fffdf6ed;color:#372931;border:1px solid #ffffff85;border-radius:18px;box-shadow:0 8px 35px #12092923;width:41%;max-width:325px;touch-action:none;cursor:grab;user-select:none;z-index:1;text-align:left;padding:clamp(10px,2vw,24px);font-size:clamp(13px,1.8vw,18px)}
-.card:active{cursor:grabbing}.card b{display:block;font:normal clamp(19px,3.8vw,44px) Georgia;margin-top:8px}.card:before{content:'⠿';float:right;color:#9b827a}
-section{padding-top:32px}h2{font:normal 34px Georgia;margin:12px 0}section img{width:100%;border-radius:16px;margin:12px 0;border:1px solid #ded9ce}footer{margin-top:24px}footer p{flex:1;min-width:220px}
-@media(max-width:600px){nav{gap:8px}nav strong{font-size:22px}.bar{gap:5px}button,.cta{font-size:14px;padding:8px 10px}.card{width:45%}#reset{margin-left:0}}
-body{padding-inline:min(5vw,56px)}
-button:focus-visible,a:focus-visible{outline:3px solid #3475de;outline-offset:3px}
-.card:focus-visible{outline-offset:-4px}
-#tips{font-size:14px;margin:0 0 15px}
-#share{background:#a54126;color:white;border:1px solid #a54126}
-#result{width:100%;padding:10px;font-size:16px;border:1px solid #c9c1b6;border-radius:8px}
-.actions{display:flex;gap:8px;margin-left:auto}
-@media(max-width:600px){.actions{width:100%;margin-top:5px;justify-content:space-between}.bar>button{flex:auto}}
-</style>
-<nav><img src="images/icon.png" alt=""><strong data-en="Iskra">Искра</strong><a id="lang" href="?lang=en">English</a><a class="cta" href="https://github.com/Duotwtcher2/iskra-browser">GitHub ↗</a></nav>
-<main><h1 data-en="Make your new tab yours.">Собери свою вкладку</h1>
-<p data-en="Pick a sky and share your layout. Try Iskra Browser without installing anything.">Выбери фон и поделись макетом. Попробуй конструктор браузера «Искра» без установки.</p>
-<p id="tips" data-en="Drag a card or select it with Tab and move it with the arrow keys.">Перетащи карточку или выбери её клавишей Tab и двигай стрелками.</p>
-<div id="desk">
-<button class="card"><span data-en="Focus">Фокус</span><b>25:00</b></button>
-<button class="card"><span data-en="Local time">Время</span><b id="time"></b></button>
-<button class="card"><span data-en="Tasks">Задачи</span><b data-en="□ Read">□ Читать</b></button>
-<button class="card"><span data-en="Calendar">Календарь</span><b id="date"></b></button>
-</div>
-<div class="bar">
-<button data-bg="" aria-pressed="true" data-en="Sunset">Закат</button>
-<button data-bg="north" aria-pressed="false" data-en="Aurora">Сияние</button>
-<button data-bg="ink" aria-pressed="false" data-en="Night">Ночь</button>
-<div class="actions">
-<button id="reset" data-en="Reset">Сбросить</button>
-<button id="share" aria-live="polite" data-en="Copy layout link">Скопировать ссылку</button>
-</div>
-<input id="result" type="url" aria-label="URL" hidden readonly>
-</div>
-<section><h2 data-en="Inside Iskra for Windows">Как выглядит «Искра» для Windows</h2>
-<p data-en="Screenshots from the experimental desktop browser, version 2.4.0. Russian UI, nine widgets, video wallpapers and tabs on any edge.">Снимки экспериментальной версии 2.4.0. Девять виджетов, видеообои и вкладки с любой стороны окна.</p>
-<img src="images/showcase.png" alt="Iskra · Стартовая страница"><img src="images/editor.png" alt="Iskra · Конструктор" loading="lazy"></section></main>
-<footer><p data-en="Which three widgets would you keep?">Какие три виджета ты бы оставил?</p><a class="cta" href="https://github.com/Duotwtcher2/iskra-browser/issues/new" data-en="Share an idea ↗">Предложить идею ↗</a></footer>
-<script>
-const en=new URLSearchParams(location.search).get('lang')==='en',desk=document.querySelector('#desk'),cards=[...document.querySelectorAll('.card')],themes=[...document.querySelectorAll('[data-bg]')]
-if(en){document.documentElement.lang='en';document.title='Iskra Browser · New tab playground';document.querySelectorAll('[data-en]').forEach(x=>x.textContent=x.dataset.en);const link=document.querySelector('#lang');link.textContent='Русский';link.href='?lang=ru'}
-function tick(){const d=new Date();document.querySelector('#time').textContent=d.toTimeString().slice(0,5);document.querySelector('#date').textContent=d.toLocaleDateString(en?'en-US':'ru-RU',{month:'short',day:'numeric'})}
-tick();setInterval(tick,10000)
-const positions=new Map()
-const result=document.querySelector('#result')
-function render(c){
- const [x,y]=positions.get(c)
- c.style.left=Math.round(x*(desk.clientWidth-c.offsetWidth))+'px'
- c.style.top=Math.round(y*(desk.clientHeight-c.offsetHeight))+'px'
-}
-function place(c,x,y){
- const clamp=n=>Math.min(1,Math.max(0,n))
- positions.set(c,[clamp(x/Math.max(1,desk.clientWidth-c.offsetWidth)),clamp(y/Math.max(1,desk.clientHeight-c.offsetHeight))])
- render(c)
- result.hidden=true
-}
-function theme(t){desk.className=t.dataset.bg;themes.forEach(b=>b.setAttribute('aria-pressed',String(b===t)))}
-themes.forEach(t=>t.onclick=()=>{theme(t);result.hidden=true})
-function reset(){theme(themes[0]);cards.forEach((c,i)=>place(c,desk.clientWidth*(i%2 ? .745 : .255)-c.offsetWidth/2,desk.clientHeight*(i<2 ? .27 : .73)-c.offsetHeight/2))}
-document.querySelector('#reset').onclick=()=>{reset();history.replaceState(null,'',location.pathname+location.search)}
-let z=2
-for(const c of cards){
- c.setAttribute('aria-describedby','tips')
- c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);c.style.zIndex=++z;const x=e.clientX-c.offsetLeft,y=e.clientY-c.offsetTop;c.onpointermove=m=>place(c,m.clientX-x,m.clientY-y)}
- c.onlostpointercapture=()=>c.onpointermove=null
- c.onkeydown=e=>{const v={ArrowRight:[10,0],ArrowLeft:[-10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(v){e.preventDefault();c.style.zIndex=++z;place(c,c.offsetLeft+v[0],c.offsetTop+v[1])}}
-}
-function layoutHash(){
- const themeId=themes.findIndex(t=>t.dataset.bg===desk.className)
- const coords=cards.flatMap(c=>positions.get(c).map(n=>Math.round(n*1000)))
- return '#v1-'+[themeId,...coords].join('-')
-}
-function loadLayout(){
- if(!/^#v1-[0-2](-\d{1,4}){8}$/.test(location.hash))return reset()
- const [id,...coords]=location.hash.slice(4).split('-').map(Number)
- if(coords.some(n=>n>1000))return reset()
- theme(themes[id])
- cards.forEach((c,i)=>{
-  positions.set(c,[coords[i*2]/1000,coords[i*2+1]/1000])
-  render(c)
- })
-}
-loadLayout()
-window.addEventListener('hashchange',loadLayout)
-new ResizeObserver(()=>cards.forEach(render)).observe(desk)
-document.querySelector('#lang').onclick=e=>{e.currentTarget.hash=layoutHash()}
-const share=document.querySelector('#share'),label=share.textContent
-let restoreLabel
-share.onclick=async()=>{
- const link='https://duotwtcher2.github.io/iskra-browser/'+(en?'?lang=en':'')+layoutHash()
- try{
-  await navigator.clipboard.writeText(link)
-  share.textContent=en?'Link copied':'Ссылка скопирована'
-  clearTimeout(restoreLabel)
-  restoreLabel=setTimeout(()=>share.textContent=label,2200)
- }catch{
-  result.value=link
-  result.hidden=false
-  result.select()
- }
-}
-</script></html>
-
+<link rel="alternate" hreflang="ru" href="https://duotwtcher2.github.io/iskra-browser/">
+<link rel="alternate" hreflang="en" href="https://duotwtcher2.github.io/iskra-browser/en/">
+<link rel="alternate" hreflang="x-default" href="https://duotwtcher2.github.io/iskra-browser/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Iskra Browser">
+<meta property="og:title" content="Искра · Собери свою вкладку">
+<meta property="og:description" content="Попробуй конструктор «Искры» без установки. Расставь задачи, таймер фокуса и календарь, выбери пейзаж и поделись своей стартовой страницей.">
+<meta property="og:url" content="https://duotwtcher2.github.io/iskra-browser/">
+<meta property="og:image" content="https://duotwtcher2.github.io/iskra-browser/images/card-ru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Карточки новой вкладки на фоне горного озера">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="./images/icon.png">
+<link rel="stylesheet" href="./start.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Искра · Собери свою вкладку","url":"https://duotwtcher2.github.io/iskra-browser/","inLanguage":"ru","description":"Попробуй конструктор «Искры» без установки. Расставь задачи, таймер фокуса и календарь, выбери пейзаж и поделись своей стартовой страницей.","applicationCategory":"ProductivityApplication","operatingSystem":"Any","image":"https://duotwtcher2.github.io/iskra-browser/images/card-ru.png","isAccessibleForFree":true}</script>
+<script defer src="./start.js"></script>
+</head>
+<body id="top">
+<header>
+ <a href="./" class="logo"><img src="./images/icon.png" width="38" height="38" alt="">Искра</a>
+ <nav aria-label="Меню">
+  <a class="skip" href="#browser">О браузере</a>
+  <a id="language" href="./en/" lang="en">English</a>
+  <a class="outline" href="https://github.com/Duotwtcher2/iskra-browser">GitHub <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6 M6 6h12v12"/></svg></a>
+ </nav>
+</header>
+<main>
+ <div class="intro">
+  <div><h1>Собери свою вкладку</h1>
+   <p id="hint">Тяни карточки за заголовок или перемещай их с клавиатуры через Tab и стрелки.</p>
+  </div>
+  <a class="desktop" href="#browser">Браузер для Windows ↓</a>
+ </div>
+ <noscript>Для интерактивного демо включи JavaScript. Ниже есть снимки браузера.</noscript>
+ <section class="canvas" aria-label="Конструктор новой вкладки">
+  <div id="desk" class="sunset">
+   <article class="card timer">
+    <button class="grab" aria-describedby="hint" aria-label="Фокус · переместить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14a8 8 0 1 1-16 0a8 8 0 0 1 16 0 M12 14l3-3M9 2h6M18 7l2-2"/></svg> Фокус <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3M19 9l3 3-3 3M9 19l3 3 3-3"/></svg></button>
+    <div class="readout"><span id="remain" role="timer">25:00</span><button class="bare" id="restart" aria-label="Сбросить таймер"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1.5 7 M4 4v6h6"/></svg></button></div>
+    <div class="timerbar"><button id="run">Старт</button>
+    <label><span class="sr">Длительность</span><select id="duration">
+     <option value="5">5 мин</option><option value="15">15 мин</option>
+     <option value="25" selected>25 мин</option><option value="50">50 мин</option>
+    </select></label></div>
+   </article>
+   <article class="card clock">
+    <button class="grab" aria-describedby="hint" aria-label="Время · переместить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M21.5 12a9.5 9.5 0 1 1-19 0a9.5 9.5 0 0 1 19 0"/></svg> Время <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3M19 9l3 3-3 3M9 19l3 3 3-3"/></svg></button>
+    <time id="clock">00:00</time><div id="weekday"></div>
+   </article>
+   <article class="card tasks">
+    <button class="grab" aria-describedby="hint" aria-label="Задачи · переместить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l2 2 3-4M3 13l2 2 3-4 M12 5h9M12 13h9M3 21h18"/></svg> Задачи <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3M19 9l3 3-3 3M9 19l3 3 3-3"/></svg></button>
+    <form id="new-task"><input aria-label="Новая задача" placeholder="Добавь задачу" id="entry" autocomplete="off" maxlength="100" required><button class="bare" aria-label="Добавить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></form>
+    <ul id="tasks"></ul><div id="empty">Сохраняются на устройстве</div>
+   </article>
+   <article class="card calendar">
+    <button class="grab" aria-describedby="hint" aria-label="Календарь · переместить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 14h1M12 14h1M16 14h1M8 17h1M12 17h1"/></svg> Календарь <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3M19 9l3 3-3 3M9 19l3 3 3-3"/></svg></button>
+    <div id="month"></div><div id="week"></div>
+   </article>
+  </div>
+  <div class="controls">
+   <div role="group" class="themes" aria-label="Фон">
+    <button data-theme="0" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0a5 5 0 0 1 10 0M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.5 1.5M18.5 18.5 20 20M4 20l1.5-1.5M18.5 5.5 20 4"/></svg> Закат</button>
+    <button data-theme="1" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16q5-8 10-4t10-4M2 10q5-8 10-4t10-4M2 22q5-8 10-4t10-4"/></svg> Сияние</button>
+    <button data-theme="2" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 0 0 10 11Z"/></svg> Ночь</button>
+   </div>
+   <div class="actions">
+    <button id="reset"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1.5 7 M4 4v6h6"/></svg> Расставить заново</button>
+    <button class="hot" id="share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 10a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z M5 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2"/></svg><span>Скопировать ссылку</span></button>
+   </div>
+  </div>
+  <input hidden readonly id="fallback" aria-label="URL">
+  <p class="note">В ссылку входят фон, язык и расположение карточек. Список задач остаётся на устройстве.</p>
+  <div id="status" role="status" aria-live="polite"></div>
+ </section>
+ <aside class="challenge">
+  <div><h2>Что у тебя на первом месте?</h2>
+  <p>Собери макет под учёбу, работу или отдых. Покажи его другим и предложи пятый виджет.</p></div>
+  <a class="outline" href="https://github.com/Duotwtcher2/iskra-browser/discussions/1">Поделиться макетом <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6 M6 6h12v12"/></svg></a>
+ </aside>
+ <section id="browser">
+  <div class="eyebrow">WINDOWS x64 &nbsp; / &nbsp; v2.4.0</div>
+  <h2>Как устроена «Искра»</h2>
+  <p>Выше — веб-версия конструктора. В экспериментальном браузере для Windows можно добавить девять виджетов, поставить видео на фон и переместить вкладки на любую сторону окна.</p>
+  <div class="tabs" role="group" aria-label="Снимки браузера">
+   <button data-shot="0" aria-pressed="true">Новая вкладка</button>
+   <button data-shot="1" aria-pressed="false">Конструктор</button>
+   <button data-shot="2" aria-pressed="false">Для учёбы</button>
+  </div>
+  <a class="shot" href="./images/showcase.png"><img loading="lazy" src="./images/showcase.png" width="1280" height="765" alt="Закат над горами и вертикальные вкладки"></a>
+  <a class="shot" href="./images/editor.png" hidden><img loading="lazy" src="./images/editor.png" width="1280" height="765" alt="Редактор с настройкой цвета и размеров блоков"></a>
+  <a class="shot" href="./images/dashboard.png" hidden><img loading="lazy" src="./images/dashboard.png" width="1280" height="765" alt="Фокус, список задач и календарь"></a>
+  <div class="features">
+   <div><h3>Две страницы рядом</h3><p>Открой урок и конспект в одном окне. Разделитель можно перетаскивать.</p></div>
+   <div><h3>Быстрые команды</h3><p>Нажми Ctrl + K, чтобы найти вкладку, открыть доску или включить режим кинотеатра.</p></div>
+   <div><h3>Своя тема</h3><p>В разделе «Атмосфера» выбери шрифт и палитру. Оформление можно менять по времени суток.</p></div>
+  </div>
+ </section>
+ <section class="download">
+  <h2>Взять конструктор с собой</h2>
+  <p>В ZIP — веб-версия и снимки интерфейса. Распакуй архив и открой index.html. Установщик браузера для Windows пока не опубликован.</p>
+  <div class="actions"><a class="hot" href="https://github.com/Duotwtcher2/iskra-browser/releases/latest">Веб-версия в ZIP <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6 M6 6h12v12"/></svg></a>
+  <a class="outline" href="https://github.com/Duotwtcher2/iskra-browser">Следить на GitHub <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div>
+ </section>
+</main>
+<footer><span>Искра / Iskra Browser</span><a href="https://github.com/Duotwtcher2/iskra-browser/issues/new">Сообщить об ошибке</a><a href="#top">Наверх ↑</a></footer>
+</body></html>

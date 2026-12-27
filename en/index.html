@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iskra Browser — Create your own new tab layout</title>
+<meta name="description" content="Try Iskra Browser’s interactive start page. Drag the focus timer, tasks and calendar, choose a landscape and share your layout. No install or sign-up.">
+<meta name="theme-color" content="#faf8f3">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://duotwtcher2.github.io/iskra-browser/en/">
+<link rel="alternate" hreflang="ru" href="https://duotwtcher2.github.io/iskra-browser/">
+<link rel="alternate" hreflang="en" href="https://duotwtcher2.github.io/iskra-browser/en/">
+<link rel="alternate" hreflang="x-default" href="https://duotwtcher2.github.io/iskra-browser/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Iskra Browser">
+<meta property="og:title" content="Iskra · Make this tab yours">
+<meta property="og:description" content="Try Iskra Browser’s interactive start page. Drag the focus timer, tasks and calendar, choose a landscape and share your layout. No install or sign-up.">
+<meta property="og:url" content="https://duotwtcher2.github.io/iskra-browser/en/">
+<meta property="og:image" content="https://duotwtcher2.github.io/iskra-browser/images/card-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="New tab widgets against a mountain sunset">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../images/icon.png">
+<link rel="stylesheet" href="../start.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Iskra · Make this tab yours","url":"https://duotwtcher2.github.io/iskra-browser/en/","inLanguage":"en","description":"Try Iskra Browser’s interactive start page. Drag the focus timer, tasks and calendar, choose a landscape and share your layout. No install or sign-up.","applicationCategory":"ProductivityApplication","operatingSystem":"Any","image":"https://duotwtcher2.github.io/iskra-browser/images/card-en.png","isAccessibleForFree":true}</script>
+<script defer src="../start.js"></script>
+</head>
+<body id="top">
+<header>
+ <a href="../en/" class="logo"><img src="../images/icon.png" width="38" height="38" alt="">Iskra</a>
+ <nav aria-label="Menu">
+  <a class="skip" href="#browser">The browser</a>
+  <a id="language" href="../" lang="ru">Русский</a>
+  <a class="outline" href="https://github.com/Duotwtcher2/iskra-browser">GitHub <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6 M6 6h12v12"/></svg></a>
+ </nav>
+</header>
+<main>
+ <div class="intro">
+  <div><h1>Make this tab yours</h1>
+   <p id="hint">Drag cards by their titles or use Tab and the arrow keys.</p>
+  </div>
+  <a class="desktop" href="#browser">Browser for Windows ↓</a>
+ </div>
+ <noscript>Enable JavaScript for the demo or scroll down to the browser screenshots.</noscript>
+ <section class="canvas" aria-label="New tab playground">
+  <div id="desk" class="sunset">
+   <article class="card timer">
+    <button class="grab" aria-describedby="hint" aria-label="Focus · move"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14a8 8 0 1 1-16 0a8 8 0 0 1 16 0 M12 14l3-3M9 2h6M18 7l2-2"/></svg> Focus <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3M19 9l3 3-3 3M9 19l3 3 3-3"/></svg></button>
+    <div class="readout"><span id="remain" role="timer">25:00</span><button class="bare" id="restart" aria-label="Reset timer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1.5 7 M4 4v6h6"/></svg></button></div>
+    <div class="timerbar"><button id="run">Start</button>
+    <label><span class="sr">Duration</span><select id="duration">
+     <option value="5">5 min</option><option value="15">15 min</option>
+     <option value="25" selected>25 min</option><option value="50">50 min</option>
+    </select></label></div>
+   </article>
+   <article class="card clock">
+    <button class="grab" aria-describedby="hint" aria-label="Local time · move"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M21.5 12a9.5 9.5 0 1 1-19 0a9.5 9.5 0 0 1 19 0"/></svg> Local time <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3M19 9l3 3-3 3M9 19l3 3 3-3"/></svg></button>
+    <time id="clock">00:00</time><div id="weekday"></div>
+   </article>
+   <article class="card tasks">
+    <button class="grab" aria-describedby="hint" aria-label="Tasks · move"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l2 2 3-4M3 13l2 2 3-4 M12 5h9M12 13h9M3 21h18"/></svg> Tasks <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3M19 9l3 3-3 3M9 19l3 3 3-3"/></svg></button>
+    <form id="new-task"><input aria-label="New task" placeholder="Add a task" id="entry" autocomplete="off" maxlength="100" required><button class="bare" aria-label="Add"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></form>
+    <ul id="tasks"></ul><div id="empty">Tasks stay on this device</div>
+   </article>
+   <article class="card calendar">
+    <button class="grab" aria-describedby="hint" aria-label="Calendar · move"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 14h1M12 14h1M16 14h1M8 17h1M12 17h1"/></svg> Calendar <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3M19 9l3 3-3 3M9 19l3 3 3-3"/></svg></button>
+    <div id="month"></div><div id="week"></div>
+   </article>
+  </div>
+  <div class="controls">
+   <div role="group" class="themes" aria-label="Background">
+    <button data-theme="0" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0a5 5 0 0 1 10 0M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.5 1.5M18.5 18.5 20 20M4 20l1.5-1.5M18.5 5.5 20 4"/></svg> Sunset</button>
+    <button data-theme="1" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16q5-8 10-4t10-4M2 10q5-8 10-4t10-4M2 22q5-8 10-4t10-4"/></svg> Aurora</button>
+    <button data-theme="2" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 0 0 10 11Z"/></svg> Night</button>
+   </div>
+   <div class="actions">
+    <button id="reset"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1.5 7 M4 4v6h6"/></svg> Reset layout</button>
+    <button class="hot" id="share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 10a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z M5 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2"/></svg><span>Copy layout link</span></button>
+   </div>
+  </div>
+  <input hidden readonly id="fallback" aria-label="URL">
+  <p class="note">The link shares the background, language and card positions. Your tasks stay on this device.</p>
+  <div id="status" role="status" aria-live="polite"></div>
+ </section>
+ <aside class="challenge">
+  <div><h2>What gets the best spot?</h2>
+  <p>Make a layout for studying, work or time off. Show it to the community and suggest a fifth widget.</p></div>
+  <a class="outline" href="https://github.com/Duotwtcher2/iskra-browser/discussions/1">Share your setup <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6 M6 6h12v12"/></svg></a>
+ </aside>
+ <section id="browser">
+  <div class="eyebrow">WINDOWS x64 &nbsp; / &nbsp; v2.4.0</div>
+  <h2>Inside Iskra Browser</h2>
+  <p>Above is the web playground. The experimental Windows browser has nine widgets, video wallpapers and tabs on any edge of the window. The desktop interface is in Russian.</p>
+  <div class="tabs" role="group" aria-label="Desktop screenshots">
+   <button data-shot="0" aria-pressed="true">New tab</button>
+   <button data-shot="1" aria-pressed="false">Layout editor</button>
+   <button data-shot="2" aria-pressed="false">Study setup</button>
+  </div>
+  <a class="shot" href="../images/showcase.png"><img loading="lazy" src="../images/showcase.png" width="1280" height="765" alt="Vertical tabs and mountain sunset"></a>
+  <a class="shot" href="../images/editor.png" hidden><img loading="lazy" src="../images/editor.png" width="1280" height="765" alt="Layout editor and color settings"></a>
+  <a class="shot" href="../images/dashboard.png" hidden><img loading="lazy" src="../images/dashboard.png" width="1280" height="765" alt="Focus timer, tasks and calendar"></a>
+  <div class="features">
+   <div><h3>Side by side</h3><p>Put a lesson and your notes in one window and drag the divider to adjust the split.</p></div>
+   <div><h3>Quick commands</h3><p>Press Ctrl + K to find a tab, open a drawing board or enter cinema mode.</p></div>
+   <div><h3>Your colors</h3><p>Choose fonts and colors in Atmosphere and schedule theme changes by time of day.</p></div>
+  </div>
+ </section>
+ <section class="download">
+  <h2>Take the playground offline</h2>
+  <p>The ZIP contains the web playground and desktop screenshots. Unzip it and open index.html. The Windows installer is not available here yet.</p>
+  <div class="actions"><a class="hot" href="https://github.com/Duotwtcher2/iskra-browser/releases/latest">Web playground ZIP <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6 M6 6h12v12"/></svg></a>
+  <a class="outline" href="https://github.com/Duotwtcher2/iskra-browser">Follow on GitHub <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6 M6 6h12v12"/></svg></a></div>
+ </section>
+</main>
+<footer><span>Iskra / Iskra Browser</span><a href="https://github.com/Duotwtcher2/iskra-browser/issues/new">Report an issue</a><a href="#top">Back to top ↑</a></footer>
+</body></html>
